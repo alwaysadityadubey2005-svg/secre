@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --dark-pink: #ff1493;
+            --sunflower-yellow: #ffdb58;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #ffafbd, #ffc3a0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Balloon Animation */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            z-index: 0;
+            animation: float 8s infinite ease-in;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        #main-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .dog-img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: var(--dark-pink);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 100px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        #yes-btn {
+            background-color: var(--dark-pink);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        #no-btn {
+            background-color: #eee;
+            color: #555;
+            position: absolute;
+            white-space: nowrap;
+            touch-action: none; /* Prevents scrolling while trying to tap */
+        }
+
+        #hand-emoji {
+            position: absolute;
+            font-size: 2rem;
+            pointer-events: none;
+            display: none;
+            z-index: 100;
+        }
+
+        /* Success Screen */
+        #success-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s;
+        }
+
+        #success-screen h1 {
+            color: #5c4033;
+            background: rgba(255, 219, 88, 0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.5rem; }
+            button { padding: 12px 25px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDelay = Math.random() * 5 + 's';
+            balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 80%)`;
+            document.body.appendChild(balloon);
+        }
+    </script>
+
+    <div id="hand-emoji">🖐️</div>
+
+    <div id="main-card">
+        <div id="question-content">
+            <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&q=80&w=500" alt="Cute Dog" class="dog-img">
+            <h1>Will you be my Valentine?</h1>
+            <div class="btn-container">
+                <button id="yes-btn" onclick="celebrate()">YES</button>
+                <button id="no-btn">No</button>
+            </div>
+        </div>
+
+        <div id="success-screen">
+            <img src="https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&q=80&w=500" alt="Dog with Sunflower" class="dog-img">
+            <h1>I love you my sunflower</h1>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const hand = document.getElementById('hand-emoji');
+        const mainCard = document.getElementById('main-card');
+
+        const moveNoButton = (e) => {
+            // Get random coordinates within the screen, but keep button visible
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            // Move the button
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Move the hand emoji to "push" it
+            hand.style.display = 'block';
+            hand.style.left = (x - 20) + 'px';
+            hand.style.top = (y - 20) + 'px';
+
+            // Slightly shake the hand
+            hand.style.transform = `rotate(${Math.random() * 20}deg)`;
+        };
+
+        // Triggers for both Desktop (hover) and Mobile (touch)
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevent accidental clicks
+            moveNoButton();
+        });
+
+        function celebrate() {
+            document.getElementById('question-content').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'flex';
+            document.body.style.background = 'linear-gradient(to bottom, #ffdb58, #ffefba)';
+            hand.style.display = 'none';
+            
+            // Add extra floating sunflowers (yellow balloons)
+            for (let i = 0; i < 10; i++) {
+                const flower = document.createElement('div');
+                flower.innerHTML = '🌻';
+                flower.style.position = 'absolute';
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.bottom = '-50px';
+                flower.style.fontSize = '2rem';
+                flower.style.animation = `float ${3 + Math.random() * 3}s infinite linear`;
+                document.body.appendChild(flower);
+            }
+        }
+    </script>
+</body>
+</html>
